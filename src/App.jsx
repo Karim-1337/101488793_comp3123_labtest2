@@ -9,11 +9,9 @@ function App() {
   const [error, setError] = useState(null)
   const [city, setCity] = useState('Toronto')
 
-  // API Key - Replace with your actual OpenWeatherMap API key
   const API_KEY = import.meta.env.VITE_WEATHER_API_KEY || 'YOUR_API_KEY_HERE'
   const API_URL = 'https://api.openweathermap.org/data/2.5/weather'
 
-  // Fetch weather data on component mount and when city changes
   useEffect(() => {
     const fetchWeatherData = async (cityName) => {
       if (!cityName.trim()) return
@@ -39,7 +37,11 @@ function App() {
         const data = await response.json()
         setWeatherData(data)
       } catch (err) {
-        setError(err.message)
+        if (err.message.includes('fetch') || err.message.includes('Failed')) {
+          setError('Network error. Please check your internet connection and try again.')
+        } else {
+          setError(err.message)
+        }
         setWeatherData(null)
       } finally {
         setLoading(false)
@@ -47,7 +49,6 @@ function App() {
     }
 
     fetchWeatherData(city)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [city])
 
   const handleSearch = (searchCity) => {
@@ -91,6 +92,10 @@ function App() {
             <p>Enter a city name above to get started!</p>
           </div>
         )}
+
+        <footer className="app-footer">
+          <p>Created by <span className="author-name">Karim Karabayev</span></p>
+        </footer>
       </div>
     </div>
   )

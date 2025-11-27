@@ -21,7 +21,7 @@ function SearchBar({ onSearch, loading }) {
         <input
           type="text"
           className="search-input"
-          placeholder="Enter city name (e.g., Toronto, New York, London)..."
+          placeholder="Enter city name"
           value={searchInput}
           onChange={handleInputChange}
           disabled={loading}

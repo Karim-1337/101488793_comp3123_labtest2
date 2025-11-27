@@ -22,11 +22,10 @@ function WeatherCard({ weatherData }) {
   const tempMax = Math.round(main.temp_max)
   const humidity = main.humidity
   const pressure = main.pressure
-  const windSpeed = Math.round(wind.speed * 3.6) // Convert m/s to km/h
+  const windSpeed = Math.round(wind.speed * 3.6)
   const windDirection = wind.deg || 0
   const visibilityKm = (visibility / 1000).toFixed(1)
 
-  // Format date
   const date = new Date(dt * 1000)
   const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
   const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 
@@ -46,7 +45,6 @@ function WeatherCard({ weatherData }) {
     }
   }
 
-  // Get wind direction
   const getWindDirection = (deg) => {
     const directions = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
     return directions[Math.round(deg / 45) % 8]

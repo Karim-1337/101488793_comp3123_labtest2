@@ -1,178 +1,87 @@
-# Weather Forecast App - Lab Test 2
+# Weather Forecast App
 
 **Student ID:** 101488793  
-**Course:** COMP 3123 - Full Stack Development I  
-**Project Name:** 101488793_comp3123_labtest2
+**Course:** COMP 3123 - Full Stack Development 1  
+**Project Name:** 101488793_comp3123_labtest2  
+**Author:** Karim Karabayev
 
-## 📋 Project Description
+## Project Description
 
-A modern, user-friendly React weather application that displays real-time weather information for any city worldwide. The app fetches data from the OpenWeatherMap API and presents it in an intuitive, visually appealing interface with weather icons, detailed metrics, and responsive design.
+This is a weather app I made with React. You can search for any city and see the weather. It shows temperature, weather condition, humidity, wind speed, and other stuff.
 
-## 🌟 Features
+## Setup Steps
 
-- **Real-time Weather Data**: Fetch current weather information for any city
-- **Search Functionality**: Dynamic city search with real-time updates
-- **Weather Icons**: Visual weather icons from OpenWeatherMap API
-- **Comprehensive Details**: Display temperature, humidity, wind speed, pressure, visibility, and more
-- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
-- **Modern UI/UX**: Beautiful gradient backgrounds, smooth animations, and intuitive layout
-- **Error Handling**: User-friendly error messages for invalid cities or API issues
-
-## 🛠️ Technology Stack
-
-- **React 19.2.0**: Modern React with Hooks
-- **Vite 7.2.4**: Fast build tool and development server
-- **OpenWeatherMap API**: Free weather data API
-- **CSS3**: Modern styling with gradients, animations, and responsive design
-
-## 📦 Project Setup
-
-### Prerequisites
-
-- Node.js (v16 or higher)
-- npm or yarn
-- OpenWeatherMap API key (free at [openweathermap.org](https://openweathermap.org/api))
-
-### Installation Steps
-
-1. **Clone or download the repository**
-   ```bash
-   cd 101488793_comp3123_labtest2
+1. Open the project folder in terminal
+2. Install dependencies: npm install
+3. Create a `.env` file in the root folder
+4. Add your OpenWeatherMap API key to the `.env` file:
    ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
+   VITE_WEATHER_API_KEY=your_api_key_here
    ```
-
-3. **Set up environment variables**
-   - Create a `.env` file in the root directory
-   - Add your OpenWeatherMap API key:
-     ```
-     VITE_WEATHER_API_KEY=your_api_key_here
-     ```
-   - You can get a free API key from: https://openweathermap.org/api
-
-4. **Start the development server**
-   ```bash
+5. Start the app:
+   ```
    npm run dev
    ```
+6. Open your browser and go to the URL shown (usually http://localhost:5173)
 
-5. **Open your browser**
-   - Navigate to `http://localhost:5173` (or the port shown in terminal)
+## API Used
 
-### Building for Production
+I used the **OpenWeatherMap API** to get weather data.
 
-```bash
-npm run build
+- Website: https://openweathermap.org/api
+- Endpoint: `https://api.openweathermap.org/data/2.5/weather`
+- You need a free API key from their website
+
+Example API call:
+```
+https://api.openweathermap.org/data/2.5/weather?q=Toronto&appid=YOUR_API_KEY&units=metric
 ```
 
-The production build will be in the `dist` folder.
+The app shows information like:
+- City name and country
+- Current temperature
+- Weather description (sunny, cloudy, etc.)
+- Weather icon
+- Humidity, wind speed, pressure, visibility
+- Min and max temperature
 
-## 🔌 API Integration
+## Notes and Assumptions
 
-### API Used
-**OpenWeatherMap API** - Current Weather Data endpoint
+- You need your own OpenWeatherMap API key (it's free to sign up)
+- The app starts with Toronto as default city
+- Temperatures are shown in Celsius
+- Wind speed is converted from m/s to km/h
+- If a city is not found, an error message will show
+- The app works on desktop and mobile
 
-- **Endpoint**: `https://api.openweathermap.org/data/2.5/weather`
-- **Documentation**: https://openweathermap.org/current
-- **API Key**: Required (free tier available)
+## What I Used
 
-### API Endpoint Example
-```
-GET https://api.openweathermap.org/data/2.5/weather?q=Toronto&appid=YOUR_API_KEY&units=metric
-```
+- React
+- Vite
+- OpenWeatherMap API
+- CSS
 
-### Sample Response Fields Used
-- `name`: City name
-- `sys.country`: Country code
-- `main.temp`: Current temperature
-- `main.feels_like`: Feels like temperature
-- `main.temp_min`: Minimum temperature
-- `main.temp_max`: Maximum temperature
-- `main.humidity`: Humidity percentage
-- `main.pressure`: Atmospheric pressure
-- `weather[0].main`: Weather condition (Clear, Clouds, Rain, etc.)
-- `weather[0].description`: Detailed weather description
-- `weather[0].icon`: Weather icon code
-- `wind.speed`: Wind speed
-- `wind.deg`: Wind direction
-- `visibility`: Visibility in meters
+## What It Does
 
-## 🎨 React Features Implemented
+- You can search for any city
+- Shows weather information
+- Has weather icons
+- Works on phone and computer
 
-### Hooks Used
-- **useState**: Managing weather data, loading state, error state, and city search
-- **useEffect**: Fetching weather data on component mount and when city changes
+## Screenshots
 
-### Components
-- **App.jsx**: Main application component with API integration and state management
-- **WeatherCard.jsx**: Displays weather information with props for weather data
-- **SearchBar.jsx**: Search input component with form handling
+### Main Page - Toronto Weather
+![Main Page](./screenshots/toronto-weather.png)
 
-### Props
-- Weather data passed from App to WeatherCard component
-- Search handler passed from App to SearchBar component
 
-## 📱 UI/UX Features
+### Search Functionality - New York
+![New York Search](./screenshots/newyork-weather.png)
 
-- **Weather Icons**: Dynamic icons from OpenWeatherMap (`https://openweathermap.org/img/wn/{icon}@2x.png`)
-- **Gradient Backgrounds**: Modern purple gradient theme
-- **Responsive Grid Layout**: Adapts to different screen sizes
-- **Smooth Animations**: Fade-in effects and hover transitions
-- **Loading States**: Spinner animation during API calls
-- **Error Handling**: Clear error messages for users
-- **Typography**: Modern font stack with proper hierarchy
 
-## 📸 Screenshots
+### Error Handling
+![Error Handling](./screenshots/error-handling.png)
 
-*Note: Screenshots will be added after deployment. The app includes:*
-- Main weather display with current conditions
-- Search functionality
-- Detailed weather metrics
-- Responsive mobile view
-- Error handling display
+### Tokyo Weather
+![Tokyo Weather](./screenshots/tokyo-weather.png)
 
-## 🚀 Deployment
 
-### Hosting Platforms
-The app can be deployed on:
-- **Vercel**: https://vercel.com
-- **Railway**: https://railway.app
-- **Render**: https://render.com
-
-### Deployment Steps (Vercel)
-1. Push code to GitHub
-2. Import project in Vercel
-3. Add environment variable `VITE_WEATHER_API_KEY`
-4. Deploy
-
-## 📝 Notes & Assumptions
-
-- **API Key**: Users must provide their own OpenWeatherMap API key
-- **Default City**: App loads with Toronto as the default city
-- **Temperature Units**: Displayed in Celsius (metric)
-- **Wind Speed**: Converted from m/s to km/h for better readability
-- **Error Handling**: Handles 404 (city not found) and 401 (invalid API key) errors
-- **Responsive Design**: Mobile-first approach with breakpoints at 968px and 480px
-
-## 🔗 References
-
-- [OpenWeatherMap API Documentation](https://openweathermap.org/api)
-- [OpenWeatherMap Weather Conditions](https://openweathermap.org/weather-conditions)
-- [React Documentation](https://react.dev)
-- [Vite Documentation](https://vite.dev)
-
-## 👤 Author
-
-**Student ID:** 101488793  
-**Course:** COMP 3123 - Full Stack Development I
-
-## 📄 License
-
-This project is created for educational purposes as part of COMP 3123 Lab Test 2.
-
----
-
-**GitHub Repository:** [Link will be added after GitHub push]  
-**Live Demo:** [Link will be added after deployment]
