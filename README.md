@@ -3,7 +3,8 @@
 **Student ID:** 101488793  
 **Course:** COMP 3123 - Full Stack Development 1  
 **Project Name:** 101488793_comp3123_labtest2  
-**Author:** Karim Karabayev
+**Author:** Karim Karabayev  
+**Live Demo:** https://101488793-comp3123-labtest2.vercel.app/
 
 ## Project Description
 
